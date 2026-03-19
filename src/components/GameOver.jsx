@@ -1,6 +1,15 @@
 import './GameOver.css';
 
-export default function GameOver({ score, highScore, onRestart }) {
+const ENCOURAGEMENTS = [
+  "Don't give up — you've got this!",
+  "Every math master started somewhere!",
+  "One more try, you're so close!",
+  "Keep blasting — you'll get it!",
+];
+
+export default function GameOver({ score, highScore, playerName, onRestart }) {
+  const msg = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+
   return (
     <div className="game-over">
       <div className="stars-bg">
@@ -22,7 +31,8 @@ export default function GameOver({ score, highScore, onRestart }) {
       <div className="game-over-content">
         <div className="game-over-emoji">💥</div>
         <h1 className="game-over-title">GAME OVER</h1>
-        <p className="game-over-subtitle">Better luck next time, space explorer!</p>
+        <p className="game-over-name">Aw, {playerName}...</p>
+        <p className="game-over-subtitle">{msg}</p>
 
         <div className="scores">
           <div className="score-box">
@@ -38,7 +48,7 @@ export default function GameOver({ score, highScore, onRestart }) {
         </div>
 
         <button className="restart-btn" onClick={onRestart}>
-          🚀 PLAY AGAIN!
+          🚀 TRY AGAIN, {playerName.toUpperCase()}!
         </button>
       </div>
     </div>

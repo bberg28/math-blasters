@@ -2,9 +2,19 @@ import { useEffect, useState } from 'react';
 import { THEMES } from '../config/themes.js';
 import './LevelComplete.css';
 
-export default function LevelComplete({ levelConfig, score, onContinue, isGameWin }) {
+const LEVEL_CHEERS = [
+  (name) => `Out of this world, ${name}! 🚀`,
+  (name) => `Making waves, ${name}! 🌊`,
+  (name) => `Wild math skills, ${name}! 🌿`,
+  (name) => `Sweet moves, ${name}! 🍭`,
+  (name) => `Dino destroyer, ${name}! 🦕`,
+  (name) => `Super ${name} saves the day! ⚡`,
+];
+
+export default function LevelComplete({ levelConfig, score, playerName, onContinue, isGameWin }) {
   const [showStars, setShowStars] = useState(false);
   const theme = THEMES[levelConfig.theme];
+  const cheer = LEVEL_CHEERS[levelConfig.level - 1]?.(playerName) ?? `Great job, ${playerName}!`;
 
   useEffect(() => {
     const t = setTimeout(() => setShowStars(true), 300);
@@ -18,9 +28,15 @@ export default function LevelComplete({ levelConfig, score, onContinue, isGameWi
           {isGameWin ? '🏆 YOU WIN!' : '⭐ LEVEL UP! ⭐'}
         </div>
 
-        <div className="level-complete-subtitle" style={{ color: theme.accentColor }}>
+        <div className="level-complete-name" style={{ color: theme.accentColor }}>
           {isGameWin
-            ? 'You beat all 6 levels! Amazing!'
+            ? `You're a LEGEND, ${playerName}!! 🎉`
+            : cheer}
+        </div>
+
+        <div className="level-complete-subtitle" style={{ color: 'rgba(255,255,255,0.7)' }}>
+          {isGameWin
+            ? 'You conquered all 6 levels!'
             : `Level ${levelConfig.level} Complete!`}
         </div>
 
@@ -37,7 +53,7 @@ export default function LevelComplete({ levelConfig, score, onContinue, isGameWi
 
         {!isGameWin && (
           <div className="next-level-preview">
-            Next: Level {levelConfig.level + 1}
+            Ready for Level {levelConfig.level + 1}, {playerName}?
           </div>
         )}
 
@@ -49,7 +65,7 @@ export default function LevelComplete({ levelConfig, score, onContinue, isGameWi
           }}
           onClick={onContinue}
         >
-          {isGameWin ? '🎉 PLAY AGAIN!' : '▶ CONTINUE!'}
+          {isGameWin ? '🎉 PLAY AGAIN!' : `▶ LET'S GO!`}
         </button>
       </div>
     </div>

@@ -50,8 +50,10 @@
 .hud-center {
   flex: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 4px;
 }
 
 .hud-problem {
@@ -125,4 +127,24 @@
 @keyframes pausedPulse {
   from { box-shadow: 0 0 0 0 transparent; }
   to { box-shadow: 0 0 8px 2px currentColor; }
+}
+
+/* ── Problem progress dots ── */
+.hud-progress {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.progress-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.progress-dot-done {
+  border-color: transparent;
 }

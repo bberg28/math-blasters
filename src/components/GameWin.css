@@ -60,6 +60,15 @@
   to { text-shadow: 0 0 60px #ffff00, 0 4px 0 #e65100, 0 0 80px #ffd600; }
 }
 
+.win-name {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(32px, 6vw, 64px);
+  color: #fff;
+  text-shadow: 0 0 30px #fff, 0 4px 0 rgba(0,0,0,0.3);
+  margin: 4px 0;
+  animation: winPulse 1s ease-in-out infinite alternate;
+}
+
 .win-subtitle {
   color: rgba(255,255,255,0.9);
   font-family: 'Nunito', sans-serif;

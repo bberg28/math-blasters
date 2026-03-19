@@ -11,17 +11,27 @@ export default function HUD({
   hudText,
   paused,
   onTogglePause,
+  problemsCleared,
+  problemsToLevelUp,
 }) {
   // lives is 0–6 (half-hearts). Display 3 heart slots, emptying right to left.
-  // Slot i=0 (left) = lives 5–6, i=1 (middle) = lives 3–4, i=2 (right) = lives 1–2
   const hearts = Array.from({ length: 3 }).map((_, i) => {
     const threshold = (3 - i) * 2; // 6, 4, 2
     let emoji, cls;
-    if (lives >= threshold)        { emoji = '❤️'; cls = 'heart heart-full'; }
+    if (lives >= threshold)          { emoji = '❤️'; cls = 'heart heart-full'; }
     else if (lives >= threshold - 1) { emoji = '💛'; cls = 'heart heart-half'; }
-    else                            { emoji = '🖤'; cls = 'heart heart-dead'; }
+    else                             { emoji = '🖤'; cls = 'heart heart-dead'; }
     return <span key={i} className={cls}>{emoji}</span>;
   });
+
+  // Progress dots: filled for completed problems, empty for remaining
+  const dots = Array.from({ length: problemsToLevelUp }).map((_, i) => (
+    <span
+      key={i}
+      className={`progress-dot ${i < problemsCleared ? 'progress-dot-done' : ''}`}
+      style={i < problemsCleared ? { background: accentColor, boxShadow: `0 0 6px ${accentColor}` } : {}}
+    />
+  ));
 
   return (
     <div className="hud" style={{ background: hudBg, color: hudText }}>
@@ -32,6 +42,9 @@ export default function HUD({
       <div className="hud-center">
         <div className="hud-problem" style={{ color: accentColor }}>
           {problem}
+        </div>
+        <div className="hud-progress">
+          {dots}
         </div>
       </div>
 

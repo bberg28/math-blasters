@@ -62,12 +62,19 @@
   100% { opacity: 1; text-shadow: 0 0 50px #ff1744, 0 4px 0 #b71c1c, 0 0 70px #ff5252; }
 }
 
+.game-over-name {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(24px, 4vw, 42px);
+  color: #ff8a65;
+  margin: 6px 0 0;
+}
+
 .game-over-subtitle {
   color: #b39ddb;
   font-family: 'Nunito', sans-serif;
   font-weight: 700;
   font-size: clamp(14px, 2.5vw, 20px);
-  margin: 10px 0 30px;
+  margin: 8px 0 30px;
 }
 
 .scores {

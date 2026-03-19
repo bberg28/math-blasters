@@ -23,6 +23,7 @@ const STARTING_LIVES = 6; // 6 half-hearts = 3 full hearts displayed
 
 export default function App() {
   const [screen, setScreen] = useState(SCREEN.START);
+  const [playerName, setPlayerName] = useState('');
   const [levelIndex, setLevelIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(STARTING_LIVES);
@@ -46,7 +47,8 @@ export default function App() {
   }, [highScore]);
 
   // ── Handlers ─────────────────────────────────────────────────────────────────
-  const handleStart = useCallback(() => {
+  const handleStart = useCallback((name) => {
+    setPlayerName(name);
     setLevelIndex(0);
     setScore(0);
     setLives(STARTING_LIVES);
@@ -137,6 +139,7 @@ export default function App() {
       {screen === SCREEN.LEVEL_INTRO && (
         <LevelIntro
           levelConfig={levelConfig}
+          playerName={playerName}
           onDone={handleLevelIntroComplete}
         />
       )}
@@ -147,6 +150,8 @@ export default function App() {
           levelConfig={levelConfig}
           score={score}
           lives={lives}
+          playerName={playerName}
+          problemsCleared={problemsCleared}
           onScoreChange={handleScoreChange}
           onLivesChange={handleLivesChange}
           onProblemSolved={handleProblemSolved}
@@ -159,6 +164,7 @@ export default function App() {
         <LevelComplete
           levelConfig={levelConfig}
           score={score}
+          playerName={playerName}
           onContinue={handleLevelContinue}
           isGameWin={false}
         />
@@ -168,6 +174,7 @@ export default function App() {
         <GameOver
           score={score}
           highScore={highScore}
+          playerName={playerName}
           onRestart={handleRestart}
         />
       )}
@@ -176,6 +183,7 @@ export default function App() {
         <GameWin
           score={score}
           highScore={highScore}
+          playerName={playerName}
           onRestart={handleRestart}
         />
       )}

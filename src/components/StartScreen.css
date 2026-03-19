@@ -157,3 +157,51 @@
   transform: translateY(3px);
   box-shadow: 0 3px 0 #e65100, 0 4px 10px rgba(255, 214, 0, 0.3);
 }
+
+.start-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 6px 0 #e65100;
+}
+
+/* ── Name input ── */
+.name-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 10px;
+}
+
+.name-label {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(16px, 2.5vw, 22px);
+  color: #ffd600;
+  text-shadow: 0 0 10px rgba(255, 214, 0, 0.5);
+}
+
+.name-input {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(18px, 3vw, 26px);
+  padding: 12px 24px;
+  border-radius: 50px;
+  border: 3px solid #ffd600;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-align: center;
+  outline: none;
+  width: 280px;
+  max-width: 90%;
+  box-shadow: 0 0 16px rgba(255, 214, 0, 0.3);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.name-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.name-input:focus {
+  border-color: #fff;
+  box-shadow: 0 0 24px rgba(255, 214, 0, 0.6);
+}

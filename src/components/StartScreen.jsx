@@ -1,6 +1,15 @@
+import { useState } from 'react';
 import './StartScreen.css';
 
 export default function StartScreen({ onStart }) {
+  const [name, setName] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const trimmed = name.trim();
+    if (trimmed) onStart(trimmed);
+  };
+
   return (
     <div className="start-screen">
       <div className="stars-bg">
@@ -33,12 +42,25 @@ export default function StartScreen({ onStart }) {
           <span>🦹</span>
         </div>
 
+        <form className="name-form" onSubmit={handleSubmit}>
+          <label className="name-label">Who's blasting today? 🌟</label>
+          <input
+            className="name-input"
+            type="text"
+            placeholder="Enter your name..."
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={20}
+            autoFocus
+          />
+        </form>
+
         <div className="instructions">
           <h2>How to Play</h2>
           <div className="instruction-grid">
             <div className="instruction-item">
               <span className="inst-icon">⬅️➡️</span>
-              <span>Arrow keys to move</span>
+              <span>Arrow keys to aim</span>
             </div>
             <div className="instruction-item">
               <span className="inst-icon">SPACE</span>
@@ -55,8 +77,12 @@ export default function StartScreen({ onStart }) {
           </div>
         </div>
 
-        <button className="start-btn" onClick={onStart}>
-          🚀 START GAME!
+        <button
+          className="start-btn"
+          onClick={handleSubmit}
+          disabled={!name.trim()}
+        >
+          🚀 LET'S BLAST!
         </button>
       </div>
     </div>

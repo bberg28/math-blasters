@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './GameWin.css';
 
-export default function GameWin({ score, highScore, onRestart }) {
+export default function GameWin({ score, highScore, playerName, onRestart }) {
   const [confettiItems] = useState(() =>
     Array.from({ length: 50 }).map((_, i) => ({
       id: i,
@@ -35,8 +35,9 @@ export default function GameWin({ score, highScore, onRestart }) {
       <div className="win-content">
         <div className="win-trophy">🏆</div>
         <h1 className="win-title">YOU WIN!</h1>
+        <p className="win-name">{playerName}!!</p>
         <p className="win-subtitle">You conquered all 6 levels!</p>
-        <p className="win-message">You are a MATH BLASTER CHAMPION! 🎉</p>
+        <p className="win-message">{playerName} is a MATH BLASTER CHAMPION! 🎉</p>
 
         <div className="win-enemies">
           <span>👾</span><span>🐠</span><span>🐒</span>

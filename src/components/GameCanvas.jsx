@@ -351,6 +351,8 @@ export default function GameCanvas({
   levelConfig,
   score,
   lives,
+  playerName,
+  problemsCleared,
   onScoreChange,
   onLivesChange,
   onProblemSolved,
@@ -1043,10 +1045,14 @@ export default function GameCanvas({
         hudText={theme.hudText}
         paused={paused}
         onTogglePause={togglePause}
+        problemsCleared={problemsCleared}
+        problemsToLevelUp={levelConfig.problemsToLevelUp}
       />
       {flashOverlay && (
         <div className="flash-overlay">
-          <span className="flash-text">GREAT JOB! ⭐</span>
+          <span className="flash-text">
+            {(['GREAT JOB! ⭐', `NICE ONE, ${playerName}! 🔥`, 'MATH MASTER! 💥', `YOU ROCK, ${playerName}! 🚀`, 'KEEP BLASTING! ⭐'])[Math.floor(Math.random() * 5)]}
+          </span>
         </div>
       )}
     </div>

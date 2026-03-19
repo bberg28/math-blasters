@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { THEMES } from '../config/themes.js';
 import './LevelIntro.css';
 
-export default function LevelIntro({ levelConfig, onDone }) {
+export default function LevelIntro({ levelConfig, playerName, onDone }) {
   const [countdown, setCountdown] = useState(3);
   const theme = THEMES[levelConfig.theme];
 
@@ -25,7 +25,7 @@ export default function LevelIntro({ levelConfig, onDone }) {
         <div className="level-theme-name">{levelConfig.themeName}</div>
 
         <div className="enemy-showcase">
-          {Array.from({ length: 5 }).map((_, i) => (
+          {levelConfig.enemies.slice(0, 5).map((emoji, i) => (
             <span
               key={i}
               className="showcase-enemy"
@@ -35,7 +35,7 @@ export default function LevelIntro({ levelConfig, onDone }) {
                 border: `3px solid ${theme.enemyBorder}`,
               }}
             >
-              {levelConfig.enemy}
+              {emoji}
             </span>
           ))}
         </div>
@@ -55,7 +55,9 @@ export default function LevelIntro({ levelConfig, onDone }) {
           {countdown === 0 ? 'GO!' : countdown}
         </div>
 
-        <div className="get-ready">Get Ready!</div>
+        <div className="get-ready">
+          {countdown > 0 ? `Get Ready, ${playerName}!` : `Blast 'em, ${playerName}! 🚀`}
+        </div>
       </div>
     </div>
   );
