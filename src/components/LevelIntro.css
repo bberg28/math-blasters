@@ -1,0 +1,99 @@
+.level-intro {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka One', 'Nunito', sans-serif;
+}
+
+.level-intro-content {
+  text-align: center;
+  padding: 40px;
+}
+
+.level-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50px;
+  padding: 8px 30px;
+  font-size: clamp(18px, 3vw, 26px);
+  color: white;
+  margin-bottom: 10px;
+  letter-spacing: 3px;
+}
+
+.level-theme-name {
+  font-size: clamp(36px, 7vw, 72px);
+  color: white;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  margin-bottom: 30px;
+  animation: themeBounce 0.6s ease-out;
+}
+
+@keyframes themeBounce {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.enemy-showcase {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.showcase-enemy {
+  font-size: clamp(28px, 5vw, 50px);
+  border-radius: 12px;
+  padding: 10px;
+  animation: enemyDance 0.8s ease-in-out infinite alternate;
+  display: inline-block;
+}
+
+@keyframes enemyDance {
+  from { transform: translateY(0) rotate(-5deg); }
+  to { transform: translateY(-10px) rotate(5deg); }
+}
+
+.math-info {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: clamp(14px, 2.5vw, 20px);
+  background: rgba(0,0,0,0.2);
+  border-radius: 15px;
+  border: 2px solid;
+  padding: 12px 24px;
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+.countdown {
+  font-size: clamp(80px, 15vw, 150px);
+  font-family: 'Fredoka One', sans-serif;
+  animation: countPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  line-height: 1;
+  margin: 20px 0 10px;
+}
+
+@keyframes countPop {
+  0% { transform: scale(2); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.get-ready {
+  font-size: clamp(18px, 3vw, 28px);
+  color: rgba(255,255,255,0.8);
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}

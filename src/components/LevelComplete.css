@@ -1,0 +1,115 @@
+.level-complete {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka One', 'Nunito', sans-serif;
+}
+
+.level-complete-content {
+  text-align: center;
+  padding: 40px;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.level-complete-title {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(40px, 8vw, 80px);
+  color: white;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  animation: bounce 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+.level-complete-subtitle {
+  font-size: clamp(18px, 3vw, 28px);
+  margin: 10px 0 20px;
+}
+
+.stars-row {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.big-star {
+  font-size: clamp(40px, 7vw, 70px);
+  opacity: 0;
+  transform: scale(0) rotate(-180deg);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-block;
+}
+
+.stars-visible .big-star {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  animation: starSpin 2s ease-in-out infinite alternate;
+}
+
+@keyframes starSpin {
+  from { transform: rotate(-10deg) scale(1); }
+  to { transform: rotate(10deg) scale(1.1); }
+}
+
+.score-display {
+  background: rgba(0,0,0,0.2);
+  border: 3px solid;
+  border-radius: 20px;
+  padding: 15px 40px;
+  margin: 20px auto;
+  max-width: 300px;
+}
+
+.score-label {
+  font-size: clamp(12px, 2vw, 16px);
+  color: rgba(255,255,255,0.7);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.score-value {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(36px, 6vw, 60px);
+}
+
+.next-level-preview {
+  color: rgba(255,255,255,0.8);
+  font-size: clamp(14px, 2.5vw, 20px);
+  margin-bottom: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+}
+
+.continue-btn {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(18px, 3vw, 28px);
+  padding: 14px 45px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  transition: transform 0.1s, box-shadow 0.1s;
+  letter-spacing: 2px;
+}
+
+.continue-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.continue-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}

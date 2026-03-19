@@ -1,0 +1,60 @@
+.game-canvas-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.canvas-shake {
+  animation: canvasShake 0.4s ease-in-out;
+}
+
+@keyframes canvasShake {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-8px, 0); }
+  20% { transform: translate(8px, 0); }
+  30% { transform: translate(-6px, 2px); }
+  40% { transform: translate(6px, -2px); }
+  50% { transform: translate(-4px, 0); }
+  60% { transform: translate(4px, 0); }
+  70% { transform: translate(-2px, 0); }
+  80% { transform: translate(2px, 0); }
+  90% { transform: translate(-1px, 0); }
+}
+
+.flash-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 220, 0, 0.25);
+  pointer-events: none;
+  animation: flashIn 0.8s ease-in-out forwards;
+  z-index: 200;
+}
+
+@keyframes flashIn {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.flash-text {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(36px, 7vw, 70px);
+  color: #ffd600;
+  text-shadow: 0 0 30px #ffd600, 0 4px 0 #e65100;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.3); }
+  100% { transform: scale(1); }
+}

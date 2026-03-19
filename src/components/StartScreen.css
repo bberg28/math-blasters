@@ -1,0 +1,159 @@
+.start-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #0a0a2e 0%, #1a1a5e 50%, #2d1b69 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Fredoka One', 'Nunito', sans-serif;
+}
+
+.stars-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+.start-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 20px;
+  max-width: 700px;
+  width: 100%;
+}
+
+.title-rocket {
+  font-size: 80px;
+  animation: rocketBob 2s ease-in-out infinite;
+  display: block;
+  margin-bottom: 10px;
+}
+
+@keyframes rocketBob {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.game-title {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(40px, 8vw, 80px);
+  color: #ffd600;
+  text-shadow: 0 0 20px #ffd600, 0 4px 0 #e65100, 0 6px 0 #bf360c;
+  margin: 0;
+  letter-spacing: 4px;
+  animation: titlePulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes titlePulse {
+  from { text-shadow: 0 0 20px #ffd600, 0 4px 0 #e65100; }
+  to { text-shadow: 0 0 40px #ffff00, 0 4px 0 #e65100, 0 0 60px #ff8f00; }
+}
+
+.title-subtitle {
+  font-size: clamp(14px, 2.5vw, 22px);
+  color: #b39ddb;
+  margin-top: 5px;
+  margin-bottom: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+}
+
+.enemy-preview {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  font-size: clamp(24px, 4vw, 36px);
+  margin: 15px 0;
+  animation: enemyWave 1.5s ease-in-out infinite;
+}
+
+@keyframes enemyWave {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(8px); }
+  75% { transform: translateX(-8px); }
+}
+
+.instructions {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px 0;
+  backdrop-filter: blur(10px);
+}
+
+.instructions h2 {
+  font-family: 'Fredoka One', sans-serif;
+  color: #fff;
+  font-size: clamp(18px, 3vw, 26px);
+  margin: 0 0 15px;
+}
+
+.instruction-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.instruction-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #e8d5ff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: clamp(12px, 2vw, 16px);
+}
+
+.inst-icon {
+  font-size: clamp(16px, 2.5vw, 20px);
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 4px 8px;
+  min-width: 60px;
+  text-align: center;
+}
+
+.start-btn {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(20px, 3.5vw, 32px);
+  padding: 16px 50px;
+  background: linear-gradient(135deg, #ffd600, #ff8f00);
+  color: #1a1a5e;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #e65100, 0 8px 20px rgba(255, 214, 0, 0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+  margin-top: 15px;
+  letter-spacing: 2px;
+}
+
+.start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 #e65100, 0 12px 30px rgba(255, 214, 0, 0.5);
+}
+
+.start-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #e65100, 0 4px 10px rgba(255, 214, 0, 0.3);
+}

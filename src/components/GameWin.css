@@ -1,0 +1,151 @@
+.game-win {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0d47a1 0%, #1565c0 40%, #f57f17 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Fredoka One', 'Nunito', sans-serif;
+}
+
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  border-radius: 3px;
+  animation: confettiFall linear infinite;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+.win-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 30px;
+}
+
+.win-trophy {
+  font-size: clamp(60px, 12vw, 100px);
+  animation: trophySpin 3s ease-in-out infinite;
+  display: block;
+}
+
+@keyframes trophySpin {
+  0%, 100% { transform: rotate(-10deg) scale(1); }
+  50% { transform: rotate(10deg) scale(1.1); }
+}
+
+.win-title {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(50px, 10vw, 100px);
+  color: #ffd600;
+  text-shadow: 0 0 30px #ffd600, 0 4px 0 #e65100, 0 8px 30px #ffd600;
+  margin: 0;
+  animation: winPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes winPulse {
+  from { text-shadow: 0 0 30px #ffd600, 0 4px 0 #e65100; }
+  to { text-shadow: 0 0 60px #ffff00, 0 4px 0 #e65100, 0 0 80px #ffd600; }
+}
+
+.win-subtitle {
+  color: rgba(255,255,255,0.9);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: clamp(16px, 3vw, 24px);
+  margin: 8px 0;
+}
+
+.win-message {
+  color: #ffd600;
+  font-size: clamp(14px, 2.5vw, 20px);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  margin: 5px 0 15px;
+}
+
+.win-enemies {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: clamp(24px, 4vw, 40px);
+  margin: 15px 0;
+  animation: enemyBounce 1s ease-in-out infinite alternate;
+}
+
+@keyframes enemyBounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+.win-scores {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 15px 0 25px;
+  flex-wrap: wrap;
+}
+
+.win-score-box {
+  background: rgba(0,0,0,0.2);
+  border: 2px solid rgba(255,255,255,0.3);
+  border-radius: 16px;
+  padding: 14px 28px;
+  min-width: 140px;
+}
+
+.win-score-box-gold {
+  border-color: #ffd600;
+  box-shadow: 0 0 20px rgba(255,214,0,0.3);
+}
+
+.win-score-label {
+  font-size: clamp(10px, 1.5vw, 13px);
+  color: rgba(255,255,255,0.7);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.win-score-value {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(26px, 4.5vw, 44px);
+  color: #ffd600;
+}
+
+.win-btn {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(20px, 3.5vw, 32px);
+  padding: 16px 50px;
+  background: linear-gradient(135deg, #ffd600, #ff8f00);
+  color: #1a237e;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #e65100, 0 8px 25px rgba(255, 214, 0, 0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+  letter-spacing: 2px;
+}
+
+.win-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 #e65100, 0 12px 35px rgba(255, 214, 0, 0.5);
+}
+
+.win-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #e65100;
+}

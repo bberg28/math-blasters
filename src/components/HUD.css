@@ -1,0 +1,128 @@
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 100;
+  border-bottom: 3px solid rgba(255,255,255,0.15);
+  font-family: 'Fredoka One', 'Nunito', sans-serif;
+  box-sizing: border-box;
+}
+
+.hud-lives {
+  display: flex;
+  gap: 6px;
+  min-width: 140px;
+  flex-shrink: 0;
+}
+
+.heart {
+  font-size: clamp(28px, 4vw, 38px);
+  transition: transform 0.3s ease;
+}
+
+.heart-full {
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+.heart-half {
+  opacity: 0.85;
+}
+
+.heart-dead {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.2); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  70% { transform: scale(1); }
+}
+
+.hud-center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hud-problem {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(32px, 5.5vw, 54px);
+  text-align: center;
+  text-shadow: 0 0 18px currentColor;
+  letter-spacing: 3px;
+}
+
+.hud-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 150px;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.hud-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-level {
+  font-size: clamp(15px, 2vw, 20px);
+  opacity: 0.8;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+}
+
+.hud-score {
+  font-family: 'Fredoka One', sans-serif;
+  font-size: clamp(26px, 3.8vw, 40px);
+  text-shadow: 0 0 12px currentColor;
+}
+
+/* ── Pause button ── */
+.pause-btn {
+  font-size: clamp(16px, 2.2vw, 22px);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 2px solid;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, transform 0.1s;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.pause-btn:hover {
+  background: rgba(255,255,255,0.15);
+  transform: scale(1.1);
+}
+
+.pause-btn:active {
+  transform: scale(0.95);
+}
+
+.pause-btn-paused {
+  background: rgba(255,255,255,0.2);
+  animation: pausedPulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pausedPulse {
+  from { box-shadow: 0 0 0 0 transparent; }
+  to { box-shadow: 0 0 8px 2px currentColor; }
+}
